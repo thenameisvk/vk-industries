@@ -1,0 +1,11 @@
+* [33mf0285a5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m PayBack V2 UI redesign
+* [33m3542eb3[m[33m ([m[1;31morigin/main[m[33m)[m Update dashboard labels and error handling
+* [33m788d301[m Add regression tests for admin dashboard API
+* [33m88cefb0[m Enhance remember method for caching with shared computation
+* [33m73fac2d[m Update cache duration and enhance overview details
+* [33m7360e9b[m Implement live refresh for dashboard data
+[31m|[m * [33mddbf0e8[m[33m ([m[1;31morigin/vercel/install-vercel-web-analytics-aar3jy[m[33m)[m Install Vercel Web Analytics
+[31m|[m[31m/[m  
+* [33m167363f[m Add Vercel configuration for URL rewrites
+* [33m503715b[m Add DraggableCalculator to AdminLayout
+* [33maf3c790[m Add files via upload
