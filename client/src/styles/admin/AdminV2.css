@@ -1,0 +1,16 @@
+/* PayBack V2 app shell refinements */
+.payback-admin-shell, .payback-admin-shell * { box-sizing: border-box; }
+.payback-admin-main { min-width: 0; }
+@media (max-width: 760px) {
+  .payback-admin-main { overflow-x: clip; }
+  .payback-admin-main .adm-page-inner { gap: 18px; }
+  .payback-admin-main .adm-page-head { align-items: flex-start; }
+  .payback-admin-main .adm-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .payback-admin-main .adm-span-2 { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .payback-admin-shell *, .payback-admin-shell *::before, .payback-admin-shell *::after {
+    scroll-behavior: auto !important; animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+  }
+}

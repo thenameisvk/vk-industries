@@ -1,0 +1,128 @@
+/* PayBack V2 app design: white, red highlights, black text. Sora / Manrope / Inter */
+:root{--f-h:'Sora',system-ui,sans-serif;--f-s:'Manrope',system-ui,sans-serif;--f-b:'Inter',system-ui,sans-serif;--red:#F00000;--ink:#000;--line:#eaeaea;--ease:cubic-bezier(.2,.8,.2,1)}
+html:not([data-theme="dark"]) :is(body,.vk-scope,.adm-page,.adm-overlay,.vk-overlay){
+  --vk-bg:#fff;--vk-surface:#fff;--vk-surface-2:#f7f7f7;--vk-surface-3:#f0f0f0;--vk-text:#000;--vk-text-2:#333;--vk-text-muted:#555;--vk-muted:#555;--vk-border:#eaeaea;--vk-border-strong:#ccc;--vk-red:#F00000;--vk-gold:#000;
+  --adm-bg:#fff;--adm-surface:#fff;--adm-surface-2:#f7f7f7;--adm-surface-3:#f0f0f0;--adm-text:#000;--adm-text-2:#333;--adm-text-3:#666;--adm-border:#eaeaea;--adm-border-strong:#ccc;--adm-red:#F00000;--adm-shadow-2:0 16px 40px #0001;
+  --bg-primary:#fff;--bg-secondary:#fff;--bg-card:#fff;--bg-elevated:#f7f7f7;--text-primary:#000;--text-secondary:#333}
+html:not([data-theme="dark"]) body{background:#fff;color:var(--ink)}
+body,input,button,select,textarea{font-family:var(--f-b)}
+body :is(h1,h2,.vk-num,.adm-title){font-family:var(--f-h);letter-spacing:-.02em}
+body :is(h3,h4,.adm-subtitle,.vk-kpi p,.nav-label,.pb-tabs span,.vk-btn,.adm-btn){font-family:var(--f-s)}
+
+/* Surfaces */
+body :is(.vk-card,.adm-card,.vk-kpi,.vk-acct,.pb-tools button,.pb-tools label){border-radius:20px;border:1px solid var(--line);box-shadow:0 6px 24px #0000000d;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+@media (hover:hover){body :is(.vk-card,.adm-card,.vk-kpi,.vk-acct):hover{transform:translateY(-4px);box-shadow:0 18px 40px #f000001f;border-color:#f0000055}}
+body :is(.vk-btn,.adm-btn,.pb-tools button){border-radius:999px;transition:transform .2s var(--ease),box-shadow .25s}
+body :is(.vk-btn,.adm-btn,.pb-tools button):hover{transform:translateY(-2px)}
+body :is(button,.nav-link,.vk-btn):active{transform:scale(.94)}
+body :is(.vk-btn--primary,.vk-btn--red,.adm-btn--primary){background:var(--red);color:#fff;box-shadow:0 8px 20px #f0000040}
+body .sky-icon{transition:transform .35s var(--ease)}
+body :is(button,a,.vk-kpi,.adm-card):hover .sky-icon{transform:scale(1.15) rotate(-6deg)}
+
+/* Top app bar */
+body header.admin-header{background:#fffffff0;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:none}
+body header.admin-header :is(.nav-link,.nav-label,.nav-icon,.chevron){color:var(--ink)}
+body header.admin-header .nav-link{border-radius:14px}
+body header.admin-header .nav-link:is(.active,[aria-current="page"]){background:#f0000012}
+body header.admin-header .nav-link:is(.active,[aria-current="page"]) *{color:var(--red)}
+body header.admin-header .nav-brand img{background:none;box-shadow:none}
+
+/* User app: tab screens */
+.pb-tabs{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));animation:pb-up .5s var(--ease)}
+.pb-tabs button{border:0;background:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;padding:8px 22px;border-radius:16px;cursor:pointer;transition:background .3s,color .3s,transform .2s}
+.pb-tabs .sky-icon{font-size:1.4rem}
+.pb-tabs [aria-current]{background:#f0000012;color:var(--red)}
+.pb-tabs [aria-current] .sky-icon{animation:pb-bounce .6s var(--ease)}
+body[data-tab]{padding-bottom:84px}
+body[data-tab] .vk-home{min-height:0}
+body[data-tab="home"] :is(.vk-section,.vk-terms,.pb-more),body[data-tab="accounts"] :is(.vk-hero,.pb-tools,.vk-overview,.vk-terms,.pb-more),body[data-tab="more"] .vk-home>:not(.vk-terms),body[data-tab]:not([data-tab="more"]) footer{display:none}
+body[data-tab] .vk-dock{bottom:84px}
+body[data-tab] .vk-hero h1{font-size:clamp(1.8rem,5vw,3rem);color:var(--ink)}
+
+/* Admin app: bottom bar on phones, sidebar on tablet and desktop */
+body:not([data-tab]):has(.adm-page) footer{display:none}
+@media (max-width:767px){
+ body:not([data-tab]):has(.adm-page){padding-bottom:80px}
+}
+@media (min-width:768px){
+ .pb-tabs{top:0;right:auto;width:96px;flex-direction:column;justify-content:center;gap:12px;border:0;border-right:1px solid var(--line)}
+ .pb-tabs button{padding:12px 4px}
+ body[data-tab]{padding:0 0 0 96px}
+ body[data-tab] header.admin-header{left:96px;width:calc(100% - 96px)}
+ body[data-tab] .vk-dock{bottom:20px}
+ body:not([data-tab]):has(.adm-page){padding-left:230px}
+ body:not([data-tab]):has(.adm-page) header.admin-header{inset:0 auto 0 0;width:230px;height:100dvh;padding:24px 14px;border-right:1px solid var(--line);transform:none!important;display:block}
+ body:not([data-tab]):has(.adm-page) header.admin-header :is(.nav,.nav-items){flex-direction:column;align-items:stretch;height:auto;gap:8px;width:100%;margin:0}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-brand{margin:0 auto 20px}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-link{width:100%;flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-label{display:inline}
+ body:not([data-tab]):has(.adm-page){--adm-page-top:0px}
+}
+@media (min-width:768px) and (max-width:1023px){
+ body:not([data-tab]):has(.adm-page){padding-left:96px}
+ body:not([data-tab]):has(.adm-page) header.admin-header{width:96px;padding:16px 8px}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-link{flex-direction:column;align-items:center;padding:10px 2px;font-size:.65rem;gap:4px}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-brand img{max-width:76px}
+}
+
+/* Motion */
+@keyframes pb-up{from{transform:translateY(100%);opacity:0}}
+@keyframes pb-in{from{opacity:0;transform:translateY(28px) scale(.96)}}
+@keyframes pb-bounce{40%{transform:translateY(-7px) scale(1.2)}70%{transform:translateY(2px) scale(.95)}}
+@keyframes pb-glow{50%{box-shadow:0 8px 34px #f0000080}}
+@keyframes pb-shine{to{background-position:-200% 0}}
+body :is(.vk-kpi,.vk-acct,.adm-card,.pb-tools>*,.vk-card){animation:pb-in .6s var(--ease) backwards}
+body :is(.vk-kpi,.vk-acct,.adm-card,.pb-tools>*):nth-child(2){animation-delay:.08s}
+body :is(.vk-kpi,.vk-acct,.adm-card,.pb-tools>*):nth-child(3){animation-delay:.16s}
+body :is(.vk-kpi,.vk-acct,.adm-card,.pb-tools>*):nth-child(n+4){animation-delay:.24s}
+body .vk-dock .vk-btn--primary{animation:pb-glow 2.4s infinite}
+body .auth-form-box>*{animation:pb-in .6s var(--ease) backwards}
+body .auth-form-box>:nth-child(n+3){animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Overrides for older component styles */
+html:not([data-theme="dark"]) body header.admin-header{background:#fff!important;color:#000}
+html:not([data-theme="dark"]) body .vk-hero{background:#fff!important;color:#000;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 8px 30px #0000000d}
+html:not([data-theme="dark"]) body .vk-hero :is(p,h2,span,div,small,strong,dt,dd){color:#000}
+html:not([data-theme="dark"]) body .vk-dock{background:#fffffff2!important;border:1px solid var(--line)}
+body .pb-tabs{z-index:1045}
+body .pb-dock{left:auto!important;right:12px;top:auto;bottom:170px!important}
+body .pb-dock .pb-fab{width:44px;height:44px;transition:transform .3s var(--ease)}
+body .pb-dock .pb-fab:hover{transform:scale(1.12) rotate(8deg)}
+@media (min-width:768px){
+ body[data-tab] .vk-dock{left:auto!important;right:24px;width:auto}
+ body .pb-dock{bottom:100px!important}
+ body[data-tab] .vk-home{max-width:1180px;margin-inline:auto}
+}
+body header.admin-header{height:64px;padding:0 16px}
+body header.admin-header .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+body:has(.vk-home,.adm-page) header.admin-header .nav-brand img{max-height:36px;width:auto}
+html:not([data-theme="dark"]) body :is(.vk-hero-main,.vk-count,.vk-day,.vk-cal){background:#fff!important;color:#000;border-color:var(--line)}
+html:not([data-theme="dark"]) body .vk-hero-main{border-left:6px solid var(--red);border-radius:20px;padding:20px}
+html:not([data-theme="dark"]) body .vk-hero-main *:not(.sky-icon,.vk-btn){color:#000}
+html:not([data-theme="dark"]) body .vk-hero-main::before,html:not([data-theme="dark"]) body .vk-hero-main::after{display:none}
+body[data-tab] header.admin-header .nav-items{display:flex;gap:4px;margin:0}
+body:not([data-tab]):has(.adm-page) header.admin-header .nav{height:100%;justify-content:flex-start;flex-direction:column}
+@media (min-width:768px){
+ body[data-tab] header.admin-header{height:64px}
+ body:not([data-tab]):has(.adm-page) header.admin-header{height:100dvh}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-items{flex:1}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-items>:last-child{margin-top:auto}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-link.active{background:var(--red)}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-link.active *{color:#fff}
+}
+@media (max-width:767px){
+ body:not([data-tab]):has(.adm-page) header.admin-header{top:auto;bottom:0;height:72px;padding:6px;border-top:1px solid var(--line);transform:none!important}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav{flex-direction:row;justify-content:center}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-brand{display:none}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-items{position:static;flex-direction:row;justify-content:space-around;width:100%;height:auto;background:none;transform:none;opacity:1;visibility:visible}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-link{flex-direction:column;gap:2px;font-size:.65rem;padding:6px}
+ body:not([data-tab]):has(.adm-page) header.admin-header .nav-label{display:block}
+ body:not([data-tab]):has(.adm-page){--adm-page-top:0px}
+ body .lang-dropdown{bottom:76px;top:auto}
+}
+html:not([data-theme="dark"]) body .vk-hero-main :is(h1,p,span,strong,small,div,button,dt,dd):not(.vk-btn){-webkit-text-fill-color:currentColor}
+html:not([data-theme="dark"]) body .vk-hero-main .vk-kicker{color:var(--red)}
+body .vk-hero-main h1{animation:pb-in .7s var(--ease) .1s backwards}
+body .vk-hero-main .vk-clock-time{animation:pb-in .7s var(--ease) .2s backwards}
+html:not([data-theme="dark"]) body .vk-cal [class*="today"]{color:#F00000!important;font-weight:700}

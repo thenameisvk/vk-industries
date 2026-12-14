@@ -1,0 +1,37 @@
+/* PayBack on Sky CSS: logo colours only (red, black, white) */
+:root{--sky-primary:#F00000;--sky-accent:#F00000;--sky-surface-2:#f1f1f1;--sky-line:#e2e2e2;--pb-red:#F00000}
+:root[data-theme="dark"]{--sky-surface-2:#1a1a1a;--sky-line:#2c2c2c}
+*,*::before,*::after{box-sizing:border-box}button,input,select,textarea{font:inherit}img,video{max-width:100%;vertical-align:middle}body{line-height:1.5}
+.pb-loader{width:min(420px,88vw);display:grid;gap:12px;position:relative;z-index:1}
+.loading-overlay{background:var(--sky-surface,#fff)}
+
+/* Sign-in: brand video stays, form on a clean white panel */
+body .auth-container{background:#fff;color:#000;display:flex;justify-content:flex-end;align-items:stretch;padding:0;min-height:100dvh}
+body .auth-container .auth-bg-video{right:auto;width:55%;height:100%;object-fit:cover}
+body .auth-container :is(.auth-overlay,.orb,.corner,.snake-border){display:none}
+body .auth-container .auth-form-wrapper{width:45%;max-width:none;margin:0 0 0 auto;display:flex;align-items:center;justify-content:center;padding:32px}
+body .auth-container .auth-form-box{width:100%;max-width:400px;background:#fff;border:0;box-shadow:none;backdrop-filter:none;color:#000}
+body .auth-container :is(.auth-title,.auth-subtitle,.auth-label,.label-icon,.auth-footer,.input-icon,.toggle-visibility,.auth-msg){color:#000;text-shadow:none;-webkit-text-fill-color:currentColor;background:none}
+body .auth-container input{background:#fff;color:#000;border:1.5px solid #000;border-radius:12px}
+body .auth-container input:focus{border-color:#F00000;box-shadow:0 0 0 3px #f0000033}
+body .auth-container button[type=submit]{background:#F00000;color:#fff;border:0;border-radius:12px}
+body .auth-container .auth-contact{color:#F00000}
+.pb-credit{display:block;margin-top:14px;font-size:.8rem;opacity:.65}
+@media (max-width:860px){body .auth-container{flex-direction:column;justify-content:flex-start}body .auth-container .auth-bg-video{position:relative;width:100%;height:32dvh}body .auth-container .auth-form-wrapper{width:100%;padding:24px}}
+body .auth-container :is(.auth-form-wrapper,.auth-form-box,.auth-form){flex-direction:column;align-items:stretch;justify-content:center;gap:10px;transform:none;animation:none;height:auto}
+body .auth-container .auth-form-box{flex:none;margin:auto;text-align:center;padding:0;overflow:visible}
+body .auth-container .auth-form-box>*{align-self:center;width:100%;max-width:360px}
+body .auth-container .auth-icon-badge{width:auto;height:auto;border:0;background:none;box-shadow:none;animation:none}
+body .auth-container :is(.auth-title,.auth-icon-badge,.auth-icon-badge img){text-shadow:none;filter:none;margin-inline:auto}
+body .loading-overlay :is(.loading-title,.loading-sub,.status-label){color:var(--sky-text,#000);text-shadow:none;background:none;-webkit-text-fill-color:currentColor}
+body .loading-overlay .loading-title{font-size:1.2rem}
+body .auth-container input{border-color:#000!important}
+@media (min-width:861px){body .auth-container{padding-left:55%!important}body .auth-container>.auth-form-box,body .auth-container .auth-form-wrapper{position:static;width:100%;margin:auto;left:auto;right:auto;transform:none}}
+
+body .auth-container{padding:0!important;justify-content:center!important;align-items:center}
+body .auth-container .auth-form-wrapper{width:100%!important;margin:0 auto!important}
+.pb-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.pb-tools button,.pb-tools label{border:1px solid var(--sky-line);border-radius:12px;background:none;color:inherit;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pb-tools button{cursor:pointer}.pb-tools button:hover{border-color:#F00000}
+.pb-tools input{width:100px;border:1px solid #888;border-radius:8px;padding:4px 8px;background:transparent;color:inherit}
+body.pb-hide .vk-num{filter:blur(8px);user-select:none}
