@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { disablePush } from '../push';
 import API, { getSession, saveSession, clearSession } from '../api';
 
 const AuthContext = createContext(null);
@@ -32,7 +33,9 @@ export function AuthProvider({ children }) {
     return next;
   }, []);
 
-  const logout = useCallback(() => { clearSession(); setSession(null); }, []);
+  const logout = useCallback(() => {
+    disablePush().catch(() => {});   // a signed-out phone must not keep receiving someone's payments
+    clearSession(); setSession(null); }, []);
 
   const value = useMemo(() => ({ session, checking, login, logout }), [session, checking, login, logout]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

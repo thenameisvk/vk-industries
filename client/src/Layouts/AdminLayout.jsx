@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import AdminHeader from '../components/AdminHeader';
-import DraggableCalculator from '../components/DraggableCalculator';
 import '../styles/admin/AdminV2.css';
 
 export default function AdminLayout({ title }) {
@@ -15,7 +14,6 @@ export default function AdminLayout({ title }) {
       <main className="payback-admin-main">
         <Outlet />
       </main>
-      <DraggableCalculator />
     </div>
   );
 }

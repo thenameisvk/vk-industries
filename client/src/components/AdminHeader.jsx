@@ -6,6 +6,8 @@ import logo from '../assets/payback.png';
 import '../styles/admin/AdminHeader.css';
 import { AdminUIProvider, useToast, useConfirm } from '../UI/AdminUI';
 import { useAuth } from '../context/Authcontext';
+import logoSmall from '../assets/logo-small.png';
+import InstallButton from './InstallButton';
 
 /* =====================================================================
    LANGUAGES
@@ -155,7 +157,7 @@ function HeaderBar({ onLogout }) {
   return (
     <header className={`admin-header ${hidden ? 'header-hidden' : 'header-visible'} ${scrolled ? 'header-scrolled' : ''}`}>
       <nav className="nav" aria-label="Admin navigation">
-        <div className="nav-brand"><img src={logo} alt="PayBack" /></div>
+        <div className="nav-brand"><picture><source media="(min-width: 761px) and (max-width: 1100px)" srcSet={logoSmall} /><img src={logo} alt="PayBack" /></picture></div>
 
         <div className="nav-items">
           <NavLink to="/admin" end className={linkClass} aria-label="Dashboard" title="Dashboard">
@@ -172,6 +174,13 @@ function HeaderBar({ onLogout }) {
             <i className="sky-icon sky-icon-bell nav-icon" aria-hidden="true" />
             <span className="nav-label">Alerts</span>
           </NavLink>
+
+          <NavLink to="/admin/calculator" className={linkClass} aria-label="Calculator" title="Calculator">
+            <i className="sky-icon sky-icon-calculator nav-icon" aria-hidden="true" />
+            <span className="nav-label">Calculator</span>
+          </NavLink>
+
+          <InstallButton />
 
           {/* Language */}
           <div className="translate-wrapper notranslate" translate="no" ref={wrapRef}>

@@ -24,6 +24,8 @@ import { AdminUIProvider, useToast, useConfirm } from '../UI/AdminUI';
 
 // ✅ AuthContext — same source of truth Home uses
 import { useAuth } from '../context/Authcontext';
+import logoSmall from '../assets/logo-small.png';
+import InstallButton from './InstallButton';
 
 /* =========================================================
    LANGUAGES
@@ -399,7 +401,7 @@ function HeaderBar({
         {/* LOGO */}
 
         <div className="nav-brand">
-          <img src={logo} alt="PayBack" />
+          <picture><source media="(min-width: 761px) and (max-width: 1100px)" srcSet={logoSmall} /><img src={logo} alt="PayBack" /></picture>
         </div>
 
         <div className="nav-items">
@@ -419,6 +421,38 @@ function HeaderBar({
 
             <span className="nav-label">Home</span>
           </NavLink>
+
+          <NavLink to="/user/pay" className={linkClass} aria-label="Pay" title="Pay">
+            <i className="sky-icon sky-icon-credit-card nav-icon" aria-hidden="true" />
+            <span className="nav-label">Pay</span>
+          </NavLink>
+
+          <NavLink to="/user/alerts" className={linkClass} aria-label="Alerts" title="Alerts">
+            <i className="sky-icon sky-icon-bell nav-icon" aria-hidden="true" />
+            <span className="nav-label">Alerts</span>
+          </NavLink>
+
+          <NavLink to="/user/chat" className={linkClass} aria-label="Chat" title="Chat">
+            <i className="sky-icon sky-icon-message nav-icon" aria-hidden="true" />
+            <span className="nav-label">Chat</span>
+          </NavLink>
+
+          <NavLink to="/user/settings" className={linkClass} aria-label="Account" title="Account">
+            <i className="sky-icon sky-icon-sliders nav-icon" aria-hidden="true" />
+            <span className="nav-label">Account</span>
+          </NavLink>
+
+          <NavLink to="/user/calculator" className={linkClass} aria-label="Calculator" title="Calculator">
+            <i className="sky-icon sky-icon-calculator nav-icon" aria-hidden="true" />
+            <span className="nav-label">Calculator</span>
+          </NavLink>
+
+          <NavLink to="/info" className={linkClass} aria-label="Community" title="Community">
+            <i className="sky-icon sky-icon-users nav-icon" aria-hidden="true" />
+            <span className="nav-label">Community</span>
+          </NavLink>
+
+          <InstallButton />
 
           {/* LANGUAGE SELECTOR */}
 

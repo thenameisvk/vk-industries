@@ -20,6 +20,13 @@ const messageSchema = new mongoose.Schema(
 );
 messageSchema.index({ user: 1, at: 1 });
 
+/* every notice or reply from PayBack also goes to the customer's phone */
+const toPhone = (m) => {
+  if (m.from === 'a') require('../utils/push').notify(m.user, m.text).catch(() => {});
+};
+messageSchema.post('save', toPhone);
+messageSchema.post('insertMany', (docs) => docs.forEach(toPhone));
+
 module.exports = mongoose.model('Message', messageSchema);
 module.exports.NOTICE_KINDS = ['greeting', 'warning', 'alert', 'payment', 'offer'];
 module.exports.CHAT = { $in: ['chat', null] };   // matches old messages that have no kind

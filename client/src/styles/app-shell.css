@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@600&family=Figtree:wght@400;500;700&display=swap');
+
+/* Fonts: only while the person has not picked their own in preferences */
+html[data-font="default"] body :is(p, span, div, input, select, textarea, td, li) { font-family: 'Figtree', system-ui, sans-serif; }
+html[data-font="default"] body h1 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; text-transform: none; }
+html[data-font="default"] body :is(h2, h3, button, .nav-label) { font-family: 'Outfit', system-ui, sans-serif; text-transform: none; }
+
+/* App-like surfaces and motion */
+body :is(.vk-card, .adm-card) { border-radius: 20px; transition: box-shadow .3s, border-color .3s; animation: pb-rise .45s ease backwards; }
+@media (hover: hover) {
+  body :is(.vk-card, .adm-card):hover { border-color: #F60000; box-shadow: 0 14px 30px rgba(246, 0, 0, .12); }
+}
+body :is(.vk-btn, .adm-btn) { border-radius: 14px; transition: transform .2s, filter .2s; }
+body :is(.vk-btn, .adm-btn, .nav-link):active { transform: scale(.95); }
+@keyframes pb-rise { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+
+/* Calculator as a full page (same calculator, no floating or dragging) */
+.pb-calc-page { max-width: 420px; margin: 0 auto; padding: 32px 16px 140px; }
+.pb-calc-page .vkcalc { position: static !important; transform: none !important; visibility: visible !important; width: 100% !important; }
+.pb-calc-page .vkcalc-panel { width: 100% !important; max-width: none !important; }
+.pb-calc-page :is(.vkcalc-grip, .vkcalc-min) { display: none; }
+.pb-calc-page .vkcalc-head { cursor: default; }
+.pb-calc-page .vkcalc-key { min-height: 58px; }
+html[data-theme="light"] .pb-calc-page .vkcalc-panel { background: #fff; border: 1px solid #e7e7ea; box-shadow: 0 14px 30px rgba(0, 0, 0, .08); }
+html[data-theme="light"] .pb-calc-page :is(.vkcalc-head, .vkcalc-title, .vkcalc-value, .vkcalc-expr) { background: transparent; color: #000; }
+html[data-theme="light"] .pb-calc-page .vkcalc-key { background: #f4f4f6; color: #000; border-color: #e7e7ea; }
+html[data-theme="light"] .pb-calc-page .vkcalc-key--op { background: #fee6e6; color: #F60000; }
+html[data-theme="light"] .pb-calc-page .vkcalc-key--eq, html[data-theme="light"] .pb-calc-page .vkcalc-key--equals { background: #F60000; color: #fff; }

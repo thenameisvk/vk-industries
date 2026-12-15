@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
    so there is no password hash and no wasted document. */
 const userSchema = new mongoose.Schema(
   {
+    pushSubs: { type: [{ _id: false, endpoint: String, keys: { p256dh: String, auth: String } }], default: undefined, select: false },
     name: { type: String, required: true, trim: true, minlength: 2, maxlength: 80 },
     phone: { type: String, trim: true, match: /^\d{10}$/ },            // omitted when empty
     secretKey: { type: String, required: true, unique: true, uppercase: true, trim: true },

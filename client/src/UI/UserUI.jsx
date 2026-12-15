@@ -55,14 +55,14 @@ const stack = [];
 let locks = 0;
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-export function Modal({ open, onClose, title, icon, size, children, footer }) {
+export function Modal({ open, onClose, title, icon, size, children, footer, page }) {
   const ref = useRef(null);
   const titleId = useId();
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open || page) return undefined;   // a page needs no focus trap or scroll lock
     const token = Symbol('modal');
     stack.push(token);
     const prev = document.activeElement;
@@ -94,9 +94,21 @@ export function Modal({ open, onClose, title, icon, size, children, footer }) {
       if (!locks) document.body.classList.remove('vk-scroll-lock');
       prev?.focus?.();
     };
-  }, [open]);
+  }, [open, page]);
 
   if (!open) return null;
+  if (page) {
+    return (
+      <section className="pb-page vk-ui" aria-labelledby={titleId}>
+        <header className="pb-page-head">
+          <button type="button" className="vk-btn vk-btn--ghost vk-btn--icon" onClick={onClose} aria-label="Back to home"><i className="sky-icon sky-icon-arrow-left" aria-hidden="true" /></button>
+          <h1 id={titleId}>{title}</h1>
+        </header>
+        <div className="vk-modal-body">{children}</div>
+        {footer && <footer className="vk-modal-foot">{footer}</footer>}
+      </section>
+    );
+  }
   return createPortal(
     <div className="vk-overlay vk-ui" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }}>
       <div ref={ref} className={`vk-modal ${size === 'lg' ? 'vk-modal--lg' : ''}`} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>

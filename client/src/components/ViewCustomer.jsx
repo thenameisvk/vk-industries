@@ -417,6 +417,13 @@ export default function ViewCustomer({ customerId, onClose, openChat = false }) 
           </div>
         </div>
         <div className="vc-header-actions">
+          {customer.phone && (
+            <button type="button" className="adm-btn" onClick={() => openWhatsApp(customer.phone, loan
+              ? `Dear ${customer.name}, your PayBack balance is ${formatINR(loan.balance)}. Thank you.`
+              : `Dear ${customer.name}, greetings from PayBack.`)}>
+              <i className="sky-icon sky-icon-whatsapp" /> WhatsApp update
+            </button>
+          )}
           <button type="button" className="adm-btn" onClick={() => setMsgOpen(true)}>
             <i className="sky-icon sky-icon-message" /> Messages {unread > 0 && <span className="adm-count">{unread}</span>}
           </button>

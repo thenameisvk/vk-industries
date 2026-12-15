@@ -1,0 +1,63 @@
+/* Pay and Chat pages */
+.pb-sub--pay .vk-home > :not(.pb-page), .pb-sub--chat .vk-home, .pb-sub ~ :not([class*="toast"]) { display: none !important; }
+.pb-sub .vk-home { display: block; }
+.pb-sub--chat .vk-home { display: none; }
+.pb-page { max-width: 640px; margin: 0 auto; padding: 24px 16px 120px; color: var(--vk-text); animation: pb-rise .4s ease backwards; }
+.pb-page-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.pb-page-head h1 { margin: 0; font-size: 28px; }
+.pb-page .vk-modal-body { padding: 0; overflow: visible; max-height: none; }
+.pb-page .vk-modal-foot { display: block; padding: 16px 0 0; border: 0; }
+
+/* Home: red balance card */
+.pb-balance { background: #F60000; color: #fff; border-radius: 26px; padding: 22px; margin-bottom: 20px; display: grid; gap: 6px; box-shadow: 0 18px 36px rgba(246, 0, 0, .28); animation: pb-rise .5s ease backwards; }
+.pb-balance strong { font-size: clamp(34px, 9vw, 48px); line-height: 1.1; }
+.pb-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 7px; margin: 10px 0; max-width: 360px; }
+.pb-dots i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid #fff; }
+.pb-dots i.on { background: #fff; animation: pb-pop .4s ease backwards; }
+.pb-balance button { background: #fff; color: #000; border: 0; border-radius: 14px; padding: 13px; font-size: 15px; cursor: pointer; transition: transform .2s; }
+.pb-balance button:hover { transform: translateY(-2px); }
+@keyframes pb-pop { from { scale: 0; } }
+
+@media (max-width: 520px) {
+  header .nav-items { gap: 0; }
+  header .nav-items .nav-label { font-size: 10px; }
+}
+
+/* readable payment controls in both themes */
+.pb-page .vk-seg [aria-selected="true"] { background: #F60000 !important; color: #fff !important; }
+.pb-page a.vk-btn--gold { background: #F60000 !important; color: #fff !important; border-color: #F60000 !important; }
+body:has(.pb-page) .vk-footer { display: none; }
+body .vk-home .vk-kicker { font-size: 14px; line-height: 1.4; text-shadow: none; }
+
+@media (max-width: 760px) {
+  header .nav-items { width: 100%; justify-content: space-between; }
+  header .nav-items > * { flex: 1 1 0; min-width: 0; }
+  header .nav-items .nav-link { width: 100%; padding-inline: 0; }
+  header .nav-items .nav-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 9.5px; }
+  body .pb-dock { top: 10px; right: 10px; left: auto; bottom: auto; flex-direction: row; }
+  body .vk-dock { bottom: calc(82px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 760px) {
+  body header .nav { min-width: 0; padding-inline: 0; }
+  body header .nav-items { box-sizing: border-box; min-width: 0; margin: 0; padding-inline: 2px; }
+}
+@media (max-width: 760px) {
+  body header .nav-items > :is(a, button, div) { min-width: 0 !important; width: auto !important; flex: 1 1 0 !important; margin: 0; }
+  body header .nav-items { gap: 0 !important; width: 100% !important; max-width: 100%; }
+}
+
+/* Alerts and Account pages */
+.pb-tile { display: block; width: 100%; box-sizing: border-box; margin-bottom: 12px; padding: 16px; border: 1px solid var(--vk-border); border-radius: 18px; background: var(--vk-surface); color: var(--vk-text); text-align: left; text-decoration: none; font: inherit; animation: pb-rise .4s ease backwards; }
+.pb-tile h2 { margin: 0 0 4px; font-size: 16px; }
+.pb-tile p { margin: 4px 0; }
+.pb-row { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.pb-tile--red { background: #F60000; color: #fff; }
+.pb-tile--red h2 { color: #fff; }
+.pb-tile--red button { border: 0; border-radius: 12px; padding: 10px 22px; background: #fff; color: #000; cursor: pointer; }
+.pb-wordmark { width: 180px; height: auto; background: #fff; border-radius: 10px; }
+@media (max-width: 760px) {
+  header .nav-items :is([href="/user/calculator"], [href="/info"], .logout-btn, [aria-label="Install app"]) { display: none !important; }
+}
+/* keep customer pages clear of the sidebar */
+@media (min-width: 761px) and (max-width: 1100px) { body:has(header.admin-header):not(:has(.payback-admin-main)) { padding-left: 82px; } }
+@media (min-width: 1101px) { body:has(header.admin-header):not(:has(.payback-admin-main)) { padding-left: 248px; } }

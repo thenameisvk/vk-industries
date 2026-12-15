@@ -18,6 +18,9 @@ import Dashboard from './Pages/admin/Dashboard';
 import Settings from './Pages/admin/Settings';
 import Notify from './Pages/admin/Notify';
 import Info from './Pages/Info';
+import Alerts from './Pages/user/Alerts';
+import AccountSettings from './Pages/user/AccountSettings';
+import CalculatorPage from './Pages/CalculatorPage';
 import { PrefsProvider } from './context/Prefs';
 import { NotifyProvider } from './context/Notify';
 import PrefsDock from './components/PrefsDock';
@@ -252,6 +255,11 @@ export default function App() {
             <Route element={<ProtectedRoute role="user" />}>
               <Route path="/user" element={<UserLayout title="PayBack | Home" />}>
                 <Route index element={<Home />} />
+                <Route path="calculator" element={<CalculatorPage />} />
+                <Route path="pay" element={<Home />} />
+                <Route path="alerts" element={<Alerts />} />
+                <Route path="settings" element={<AccountSettings />} />
+                <Route path="chat" element={<Home />} />
               </Route>
             </Route>
 
@@ -261,6 +269,7 @@ export default function App() {
                 <Route index element={<Dashboard />} />
                 <Route path="settings" element={<Settings title="Settings" />} />
                 <Route path="notify" element={<Notify />} />
+                <Route path="calculator" element={<CalculatorPage />} />
               </Route>
             </Route>
 

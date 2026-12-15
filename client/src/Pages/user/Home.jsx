@@ -1,3 +1,5 @@
+import { useLocation, useNavigate } from 'react-router-dom';
+import '../../styles/user/pages.css';
 import UserTools from '../../components/UserTools';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Calendar from 'react-calendar';
@@ -218,7 +220,7 @@ function ChatModal({ open, onClose, chat }) {
 
   return (
     <Modal
-      open={open} onClose={onClose} icon="sky-icon-message" title="Chat with us"
+      page open={open} onClose={onClose} icon="sky-icon-message" title="Chat with us"
       footer={(
         <div className="vk-composer">
           <div className="vk-quick" aria-label="Quick replies">
@@ -230,7 +232,7 @@ function ChatModal({ open, onClose, chat }) {
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } }} />
             <button type="button" className="vk-btn vk-btn--primary vk-btn--icon" onClick={() => submit()} disabled={!draft.trim() || chat.sending} aria-label="Send message"><i className="sky-icon sky-icon-send" /></button>
           </div>
-          <small>Your messages are end to end encrypted and auto-delete within each 24 hrs.</small>
+          <small>Your messages auto-delete within 24 hours.</small>
         </div>
       )}
     >
@@ -374,6 +376,9 @@ function HomeContent({ name, phone, rawAccounts, summary, config, onSignOut, onR
     } else toast.error('Could not copy. Please select and copy the ID manually.');
   };
 
+  // opening /user/pay directly: fill in the suggested amount
+  useEffect(() => { if (modal === 'pay' && !payAmount && suggested) setPayAmount(String(suggested)); }, [modal]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // lets Footer.css keep clear of the floating dock on phones
   useEffect(() => {
     document.body.classList.add('vk-has-dock');
@@ -390,6 +395,15 @@ function HomeContent({ name, phone, rawAccounts, summary, config, onSignOut, onR
     <section className="vk-home vk-scope" id="home">
       <header className="vk-hero">
         <div className="vk-hero-main">
+          <div className="pb-balance">
+            <span>Balance to pay</span>
+            <strong className="vk-num">{formatINR(active.balance)}</strong>
+            <span><span className="vk-num">{formatINR(active.paid)}</span> paid</span>
+            <div className="pb-dots" aria-hidden="true">
+              {Array.from({ length: 30 }, (_, i) => <i key={i} className={i < Math.floor((active.paid / (active.paid + active.balance || 1)) * 30) ? 'on' : ''} />)}
+            </div>
+            {active.balance > 0 && <button type="button" onClick={openPay}>Pay now</button>}
+          </div>
           <div className="vk-hero-top">
             <p className="vk-kicker">Hi, I’m PayBack</p>
             <button type="button" className="vk-btn vk-btn--ghost vk-btn--sm" onClick={onSignOut}><i className="sky-icon sky-icon-logout" aria-hidden="true" /> Sign out</button>
@@ -635,7 +649,7 @@ function HomeContent({ name, phone, rawAccounts, summary, config, onSignOut, onR
       {!modal && <Dock onPay={openPay} onChat={() => setModal('chat')} unread={chat.unread} />}
 
       {/* ============ PAY MODAL ============ */}
-      <Modal open={modal === 'pay'} onClose={() => setModal(null)} icon="sky-icon-credit-card" title="Pay now">
+      <Modal page open={modal === 'pay'} onClose={() => setModal(null)} icon="sky-icon-credit-card" title="Pay now">
         {active.balance <= 0 ? (
           <div className="vk-empty"><i className="sky-icon sky-icon-badge-check-filled" aria-hidden="true" /><h3>Nothing to pay</h3><p>This account is fully paid.</p></div>
         ) : (
@@ -690,7 +704,11 @@ function HomePage() {
   const greeting = useGreeting();
 
   const [state, setState] = useState({ loading: true, refreshing: false, error: '', data: null });
-  const [modal, setModal] = useState(null); // 'pay' | 'chat'
+  // 'pay' and 'chat' are real pages with their own address
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const modal = pathname.endsWith('/pay') ? 'pay' : pathname.endsWith('/chat') ? 'chat' : null;
+  const setModal = useCallback((m) => navigate(m ? `/user/${m}` : '/user'), [navigate]);
   const chat = useChat(modal === 'chat');
 
   const load = useCallback(async (silent = false) => {
@@ -734,7 +752,7 @@ function HomePage() {
   }
 
   return (
-    <>
+    <div className={modal === 'chat' ? 'pb-sub pb-sub--chat' : modal === 'pay' && data.accounts.length ? 'pb-sub pb-sub--pay' : undefined}>
       {data.accounts.length === 0 ? (
         <section className="vk-home vk-scope" id="home">
           <header className="vk-hero">
@@ -762,7 +780,7 @@ function HomePage() {
         />
       )}
       <ChatModal open={modal === 'chat'} onClose={() => setModal(null)} chat={chat} />
-    </>
+    </div>
   );
 }
 

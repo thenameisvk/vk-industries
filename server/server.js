@@ -15,6 +15,7 @@ const userRoutes = require('./routes/user');
 const settingsRoutes = require('./routes/settings');
 const dashboardRoutes = require('./routes/dashboard');
 const notifyRoutes = require('./routes/notify');
+const pushRoutes = require('./routes/push');
 
 const app = express();
 
@@ -46,6 +47,7 @@ app.use('/api/user', userRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/notify', notifyRoutes);
+app.use('/api/push', pushRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
